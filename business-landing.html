@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Streamline your operations with our all-in-one platform. Seamlessly handle inventory and automate billing.">
+    <title>Manage Your Business Smartly | Business Tools</title>
+    <!-- Use Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --accent: #06B6D4;
+            --text-main: #ffffff;
+            --text-muted: #E2E8F0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            font-family: 'Outfit', sans-serif;
+            height: 100%;
+            width: 100%;
+            overflow-x: hidden;
+            background-color: #0f172a;
+            scroll-behavior: smooth;
+        }
+
+        /* Fade-In Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Full screen hero section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+        }
+
+        /* Animated modern background elements */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.15), transparent 60%),
+                        radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.15), transparent 50%);
+            animation: rotateBG 30s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes rotateBG {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Content container */
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .headline {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--text-main);
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .description {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            font-weight: 300;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.5);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.4s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px -5px rgba(79, 70, 229, 0.6);
+        }
+
+        .cta-btn:hover::after {
+            left: 100%;
+        }
+
+        /* Header Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 1000;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-logo span {
+            background: linear-gradient(135deg, var(--accent), #e0e7ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-auth {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn-login {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-login:hover {
+            opacity: 0.8;
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 10px 24px;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.6);
+        }
+
+        /* Floating shapes for a modern glassmorphism feel */
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 5;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            width: 120px;
+            height: 120px;
+            border-radius: 20px;
+            top: 20%;
+            left: 15%;
+            transform: rotate(45deg);
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            bottom: 15%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* About Preview Section */
+        .about-preview {
+            padding: 120px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 80px;
+            align-items: center;
+            background-color: transparent;
+        }
+
+        @media (min-width: 900px) {
+            .about-preview {
+                grid-template-columns: 1fr 1.1fr;
+            }
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+
+        .about-image:hover img {
+            transform: translateY(-10px);
+        }
+
+        .image-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(79,70,229,0.3) 0%, rgba(0,0,0,0) 70%);
+            filter: blur(40px);
+            z-index: 1;
+        }
+
+        .about-text h2 {
+            font-size: clamp(2.2rem, 4vw, 3rem);
+            color: var(--text-main);
+            margin-bottom: 24px;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .about-text p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            color: var(--text-muted);
+            opacity: 0.9;
+        }
+
+        .about-text ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .about-text li {
+            font-size: 1.1rem;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: flex-start;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .li-icon {
+            color: var(--accent);
+            font-weight: 800;
+            margin-right: 12px;
+            font-size: 1.2rem;
+            background: rgba(6, 182, 212, 0.1);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 5%;
+            background: rgba(255, 255, 255, 0.02);
+            text-align: center;
+        }
+
+        .services-header {
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .services-header h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--text-main);
+            margin-bottom: 20px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 24px;
+            text-align: left;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-10px);
+            border-color: rgba(79, 70, 229, 0.3);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 16px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 80px 5% 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background: #080d1a;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-info h4 {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            margin-bottom: 20px;
+        }
+
+        .footer-info p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .footer-links h5 {
+            color: var(--text-main);
+            font-size: 1.1rem;
+            margin-bottom: 24px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none; /* Hide main links on mobile for simplicity */
+            }
+            .headline {
+                font-size: 2.5rem;
+            }
+            .description {
+                font-size: 1.05rem;
+            }
+            .about-preview {
+                padding: 60px 20px;
+                gap: 40px;
+                text-align: center;
+            }
+            .about-text li {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-auth {
+                display: none; /* Can be replaced with hamburger menu later */
+            }
+            .headline {
+                font-size: 2rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <a href="#" class="nav-logo">💼 <span>SmartBiz</span></a>
+        
+        <nav class="nav-links">
+            <a href="#">Home</a>
+            <a href="#about-section">About Us</a>
+            <a href="#services-section">Services</a>
+            <a href="#contact-section">Contact</a>
+        </nav>
+
+        <div class="nav-auth">
+            <a href="#" class="btn-login">Login</a>
+            <a href="#" class="btn-register">Register</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <!-- Decorative shapes over gradient background -->
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+
+        <div class="hero-content">
+            <h1 class="headline">Manage Your Business Smartly</h1>
+            <p class="description">
+                Streamline your operations with our all-in-one platform. Seamlessly handle inventory, automate billing, and unlock powerful business tools designed to accelerate your growth.
+            </p>
+            <a href="#about-section" class="cta-btn">Get Started</a>
+        </div>
+    </section>
+
+    <!-- About Preview Section -->
+    <section class="about-preview fade-in" id="about-section">
+        <div class="about-image fade-in">
+            <img src="./dashboard_preview.png" alt="Platform Dashboard">
+            <div class="image-glow"></div>
+        </div>
+        <div class="about-text fade-in">
+            <h2>Everything you need, in one place</h2>
+            <p>Our platform seamlessly bridges the gap between sophisticated inventory management and automated billing. Spend less time crunching numbers and more time growing your business while getting real-time insights.</p>
+            <ul>
+                <li>
+                    <span class="li-icon">✓</span> 
+                    <div><strong>Inventory Tracking:</strong> Monitor stock levels and receive low-stock alerts instantly.</div>
+                </li>
+                <li>
+                    <span class="li-icon">✓</span> 
+                    <div><strong>Automated Billing:</strong> Generate and send invoices effortlessly with zero manual entry.</div>
+                </li>
+                <li>
+                    <span class="li-icon">✓</span> 
+                    <div><strong>Real-time Analytics:</strong> Visualize your data with intuitive interactive dashboards.</div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services fade-in" id="services-section">
+        <div class="services-header fade-in">
+            <h2>Streamlined Services</h2>
+            <p>Our tools are built focused on efficiency and transparency, allowing you to manage your business with total control.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <span class="service-icon">📦</span>
+                <h3>Inventory Management</h3>
+                <p>Track every item, set reorder points, and never run out of stock with our intelligent tracking system.</p>
+            </div>
+            <div class="service-card fade-in">
+                <span class="service-icon">🧾</span>
+                <h3>Smart Billing</h3>
+                <p>Create professional invoices in seconds. Automate recurring bills and accept payments with ease.</p>
+            </div>
+            <div class="service-card fade-in">
+                <span class="service-icon">📊</span>
+                <h3>Business Analytics</h3>
+                <p>Gain deep insights into your sales performance and stock trends with real-time data visualization.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer fade-in" id="contact-section">
+        <div class="footer-content">
+            <div class="footer-info">
+                <h4>💼 SmartBiz</h4>
+                <p>Helping modern businesses thrive with cutting-edge management tools since 2024.</p>
+            </div>
+            <div class="footer-links">
+                <h5>Product</h5>
+                <ul>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Integrations</a></li>
+                    <li><a href="#">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h5>Company</h5>
+                <ul>
+                    <li><a href="#about-section">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h5>Legals</h5>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 SmartBiz. All rights reserved.</p>
+            <p>Designed for excellence.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Subtle mouse tracking parallax for interactive shapes
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            const shape1 = document.querySelector('.shape-1');
+            const shape2 = document.querySelector('.shape-2');
+
+            // Apply translate transforming slightly opposite to the mouse movement
+            if (shape1) shape1.style.transform = `translate(${x * 30}px, ${y * 30}px) rotate(45deg)`;
+            if (shape2) shape2.style.transform = `translate(-${x * 40}px, -${y * 40}px)`;
+        });
+
+        // Intersection Observer for scroll fade-in animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Stop observing once visible
+                }
+            });
+        }, {
+            threshold: 0.15 // Trigger when 15% of the element is visible
+        });
+
+        fadeElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
